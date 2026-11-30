@@ -2,6 +2,7 @@
 #include <fstream>
 #include <string>
 #include <vector>
+#include <exception>
 using namespace std;
 
 const int mapX = 5;
@@ -156,6 +157,7 @@ int main() {
 	// 				{0, 2, 3, 0, 0},
 	// 				{3, 0, 0, 0, 2} };
 
+    //map.txt 맵 배열 가져오기
     vector<vector<int>> map = readMap();
                 
 
@@ -173,14 +175,14 @@ int main() {
     cin >> user_input;
 
 
-
+    
     if (user_input == "1") {
         user = new Magician();
         cout << "magicaion 차례입니다" << endl;
     } else if (user_input == "2") {
         user = new Warrior();
         cout << "warrior 차례입니다" << endl;
-    }
+    } 
 
 
 	// 게임 시작 
@@ -195,36 +197,39 @@ int main() {
 		cout << "명령어를 입력하세요 (상,하,좌,우,지도,정보,종료): ";
 		cin >> user_input;
 
-		if (user_input == "상") {
+
+    try {
+        if (user_input == "상") {
             moveUp(map, user_x, user_y, user);
-		}
-		else if (user_input == "하") {
+        }
+        else if (user_input == "하") {
             moveDown(map, user_x, user_y, user);
-		}
-		else if (user_input == "좌") {
+        }
+        else if (user_input == "좌") {
             moveLeft(map, user_x, user_y, user);
-		}
-		else if (user_input == "우") {
+        }
+        else if (user_input == "우") {
             moveRight(map, user_x, user_y, user);
-		}
-		else if (user_input == "지도") {
-			// TODO: 지도 보여주기 함수 호출
-			displayMap(map, user_x, user_y);
-		}
+        }
+        else if (user_input == "지도") {
+            // TODO: 지도 보여주기 함수 호출
+            displayMap(map, user_x, user_y);
+        }
         //정보 명령어 추가
         else if(user_input == "정보") {
             // 정보 입력시 cout << user << endl; 현재 사용자 정보 보여주게 개선
             cout << *user << endl;
         }
-		else if (user_input == "종료") {
-			cout << "종료합니다.";
-			break;
-		}
-		else {
-			cout << "잘못된 입력입니다." << endl;
-			continue;
-		}
-
+        else if (user_input == "종료") {
+            cout << "종료합니다.";
+            break;
+        }
+        else {
+            throw invalid_argument("잘못된 입력입니다 다시 입력하세요");
+        }
+        } catch (invalid_argument& e) {
+            cerr << "에러: " << e.what() << endl;
+        }
 		// 목적지에 도달했는지 체크
 		if (checkGoal(map, user_x, user_y)) {
 			break;
@@ -409,10 +414,10 @@ bool CheckUser(User* user) {
     return true;
 }
 
-
+//map.txt 파일 2차원 백터 배열로 초기화 
 vector<vector<int>> readMap() {
 
-    vector<vector<int>> map ;
+    vector<vector<int>> map(mapY, vector<int>(mapX));
 
 
     ifstream is { "map.txt"};
@@ -421,17 +426,15 @@ vector<vector<int>> readMap() {
         exit(1);
     }
 
-
+    // txt 파일 y 크기 안에 x로 크기로 읽고 map 초기화 
     int number;
     while (is >> number) {
         for (int i = 0; i < mapY; i++) {
             for (int j = 0; j < mapX; j++) {
-                map[i].push_back(number);
+                is >> map[i][j];
             }
         }
     }
-
-
 
     return map;
 }

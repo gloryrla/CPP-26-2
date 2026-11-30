@@ -28,6 +28,7 @@ vector<string> tokenize(string text) {
     return words;
 }
 
+// 파일 하나의 객체 
 class Document {
 public:
     string filename;
@@ -52,7 +53,7 @@ public:
         while (getline(file, line))
             text += line + " ";
 
-        words = tokenize(text);
+        words = tokenize(text); //한단어씩 자른 백터 
         file.close();
     }
 };
@@ -65,6 +66,7 @@ int findWord(const vector<string>& vocabulary, string word) {
     return -1;
 }
 
+//한단어씩 자르는 word백터 중복 제거 후 vocabulary 반환
 vector<string> buildVocabulary(const vector<Document>& documents) {
     vector<string> vocabulary;
 
@@ -127,7 +129,7 @@ int main() {
         for (Document& doc : documents)
             doc.load();
 
-        vector<string> vocabulary = buildVocabulary(documents);
+        vector<string> vocabulary = buildVocabulary(documents);   
 
         cout << "Vocabulary" << endl;
         cout << "[ ";
